@@ -1,0 +1,827 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Shop Section</title>
+
+   <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"
+    />
+  <style>
+    body {
+      margin: 0;
+      font-family: 'Open Sans', sans-serif;
+    }
+
+    .shop-header {
+      background-color: #f5f5f5;
+      padding-top: 20px;
+      padding-bottom: 20px;
+      padding-left: 120px;
+      text-align: left;
+    }
+
+    .shop-header h1 {
+      font-size: 32px;
+      
+      margin-bottom: 10px;
+      color: #333;
+    }
+
+    .breadcrumb {
+      font-size: 14px;
+      color: #777;
+      padding-bottom: 15px;
+    }
+
+    .breadcrumb a {
+      color: #777;
+      text-decoration: none;
+    }
+
+    .breadcrumb a:hover {
+      text-decoration: underline;
+    }
+
+
+      .container {
+        max-width: 1170px;
+        margin: auto;
+        padding: 0 15px;
+      }
+
+      /* Top Section */
+      .top-header {
+        text-align: center;
+        padding: 15px 0 0;
+      }
+
+      .phone {
+        font-size: 13px;
+        margin-bottom: 5px;
+        color: #333;
+      }
+
+      .logo {
+        font-size: 26px;
+        /* font-weight: bold; */
+        letter-spacing: 2px;
+        margin: 10px 0;
+      }
+
+      .header-icons {
+        display: flex;
+        justify-content: center;
+        gap: 20px;
+        font-size: 13px;
+        color: #222;
+        flex-wrap: wrap;
+        margin-bottom: 10px;
+      }
+
+      /* Hamburger */
+      .nav-bar {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding: 10px 15px;
+        border-top: 1px solid #eee;
+        border-bottom: 1px solid #eee;
+      }
+
+      .nav-title {
+        font-size: 14px;
+        font-weight: bold;
+      }
+
+      .hamburger {
+        display: flex;
+        flex-direction: column;
+        gap: 4px;
+        cursor: pointer;
+      }
+
+      .hamburger span {
+        height: 3px;
+        width: 22px;
+        background: #333;
+      }
+
+      .mobile-menu {
+        display: none;
+        flex-direction: column;
+        text-align: center;
+        background: #f9f9f9;
+        padding: 10px 0;
+      }
+
+      .mobile-menu.active {
+        display: flex;
+      }
+
+      .mobile-menu div {
+        padding: 10px 0;
+     
+        font-size: 14px;
+      }
+
+      .nav-btn {
+        position: absolute;
+        top: 50%;
+        transform: translateY(-50%);
+        font-size: 26px;
+        background: rgba(0, 0, 0, 0.4);
+        color: white;
+        border: none;
+        cursor: pointer;
+        width: 36px;
+        height: 36px;
+        border-radius: 50%;
+        z-index: 1;
+      }
+  .desktop-nav {
+        display: none;
+        border-top: 1px solid #eee;
+        border-bottom: 1px solid #eee;
+        background: #fff;
+      }
+
+      .desktop-nav .nav-items {
+        display: flex;
+        justify-content: center;
+        gap: 40px;
+        padding: 15px 0;
+        font-size: 14px;
+      }
+
+      .mobile-only {
+        display: flex;
+      }
+
+      /* ✅ Show correct nav on screen sizes */
+      @media (min-width: 768px) {
+        .desktop-nav {
+          display: block;
+        }
+
+        .mobile-only,
+        .mobile-menu {
+          display: none !important;
+        }
+      }
+
+      .prev {
+        left: 15px;
+      }
+      .next {
+        right: 15px;
+      }
+
+      /* Desktop Nav */
+      @media (min-width: 768px) {
+        .nav-bar {
+          display: none;
+        }
+
+        .mobile-menu {
+          display: none !important;
+        }
+
+        .header-icons {
+          justify-content: space-between;
+          padding: 0 40px;
+        }
+
+        .top-header {
+          display: flex;
+          justify-content: space-between;
+          align-items: center;
+          padding: 20px 40px;
+          flex-wrap: wrap;
+          border-bottom: 1px solid #eee;
+        }
+
+        .logo {
+          order: 2;
+        }
+
+        .phone {
+          order: 1;
+        }
+
+        .header-icons {
+          order: 3;
+        }
+      }
+
+      /* ✅ Desktop Nav: only show on big screens */
+.desktop-nav {
+  display: none;
+}
+
+@media (min-width: 768px) {
+  .desktop-nav {
+    display: block;
+  }
+
+  .mobile-only, 
+  .mobile-menu {
+    display: none !important;
+  }
+}
+.lang-selector {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 13px;
+  color: #333;
+}
+
+.lang-selector select {
+  border: none;
+  background: transparent;
+  font-size: 13px;
+  cursor: pointer;
+  appearance: none;
+  outline: none;
+}
+
+.lang-selector select:focus {
+  outline: none;
+}
+
+
+
+
+.trendy-products {
+  padding: 60px 40px;
+  background-color: #fff;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.section-title {
+  text-align: center;
+  font-size: 28px;
+  margin-bottom: 40px;
+}
+
+.card-wrapper {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 30px;
+  justify-content: space-between;
+
+}
+
+/* ✅ Flex Item (Card) */
+.product-card {
+  flex: 1 1 calc(33.333% - 30px); /* 3 per row, with space */
+  border-radius: 8px;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.06);
+  text-align: center;
+  transition: transform 0.3s ease;
+
+}
+
+.product-card img {
+  width: 100%;
+  border-radius: 6px;
+  object-fit: cover;
+}
+
+.product-card h3 {
+  margin: 15px 0 10px;
+  font-size: 18px;
+  color: #333;
+}
+
+.product-card p {
+  font-size: 16px;
+  color: #777;
+}
+
+.product-card:hover {
+  transform: translateY(-5px);
+}
+
+/* ✅ Responsive for Mobile */
+@media (max-width: 767px) {
+  .product-card {
+    flex: 1 1 100%;
+  }
+}
+
+
+.site-footer {
+  background-color: #f9f9f9;
+  padding: 40px 20px;
+  text-align: center;
+  color: #111;
+  margin-top: 200px;
+}
+
+.footer-socials {
+  display: flex;
+  justify-content: center;
+  gap: 30px;
+  font-size: 20px;
+  margin-bottom: 20px;
+}
+
+.footer-socials a {
+  color: #111;
+  transition: color 0.3s ease;
+}
+
+.footer-socials a:hover {
+  color: #555;
+}
+
+.footer-links {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 30px;
+  margin-bottom: 20px;
+}
+
+.footer-links a {
+  text-decoration: none;
+  color: #111;
+  font-size: 15px;
+  transition: color 0.3s ease;
+}
+
+.footer-links a:hover {
+  color: #555;
+}
+
+.footer-copy {
+  font-size: 14px;
+  color: #777;
+}
+
+
+
+.nav-items a {
+  text-decoration: none;
+  color: #111;
+  font-size: 15px;
+  transition: color 0.3s ease;
+}
+
+.nav-items a:hover {
+  color: #555;
+}
+
+.mobile-menu a {
+  text-decoration: none;
+  color: #111;
+  font-size: 15px;
+  transition: color 0.3s ease;
+}
+
+.mobile-menu a:hover {
+  color: #555;
+}
+
+.nav-dropdown-parent {
+  position: relative;
+}
+
+.nav-dropdown-parent:hover .dropdown {
+  opacity: 1;
+  visibility: visible;
+  transform: translateY(0);
+}
+
+.dropdown {
+  position: absolute;
+  top: 100%;
+  left: 0;
+  background: white;
+  display: flex;
+  gap: 40px;
+  padding: 20px 30px;
+  box-shadow: 0 2px 12px rgba(0,0,0,0.1);
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(15px);
+  transition: all 0.3s ease;
+  z-index: 999;
+  min-width: 300px;
+}
+
+.dropdown-col {
+  display: flex;
+  flex-direction: column;
+}
+
+.dropdown h4 {
+  font-size: 13px;
+  margin-bottom: 10px;
+  font-weight: 600;
+  color: #777;
+  border-bottom: 1px solid #eee;
+  padding-bottom: 5px;
+}
+
+.dropdown a {
+  color: #111;
+  font-size: 14px;
+  margin: 4px 0;
+  padding-bottom : 5px;
+  text-decoration: none;
+}
+
+.dropdown a:hover {
+  color: #ffffff;
+  background-color: black;
+  
+}
+
+.PAGES-dropdown-parent {
+  position: relative;
+}
+
+.PAGES-dropdown-parent:hover .dropdown-PAGES {
+  opacity: 1;
+  visibility: visible;
+  transform: translateY(0);
+}
+.dropdown-PAGES {
+  position: absolute;
+  top: 100%;
+  left: 0;
+  background: white;
+  display: flex;
+  gap: 50px;
+  padding: 20px 30px;
+  box-shadow: 0 2px 12px rgba(0,0,0,0.1);
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(15px);
+  transition: all 0.3s ease;
+  z-index: 999;
+  min-width: 500px;
+}
+
+.dropdown-PAGES-col {
+  display: flex;
+  flex-direction: column;
+}
+
+.dropdown-PAGES h4 {
+  font-size: 13px;
+  margin-bottom: 10px;
+  font-weight: 600;
+  color: #777;
+  border-bottom: 1px solid #eee;
+  padding-bottom: 5px;
+}
+
+.dropdown-PAGES a {
+  color: #111;
+  font-size: 14px;
+  margin: 4px 0;
+  padding-bottom : 5px;
+  text-decoration: none;
+}
+
+.dropdown-PAGES a:hover {
+  color: #ffffff;
+  background-color: black;
+  
+}
+
+.mobile-dropdown-toggle {
+
+  cursor: pointer;
+ 
+}
+
+.mobile-dropdown-content {
+  display: none;
+
+  animation: fadeIn 0.3s ease-in-out;
+}
+
+.mobile-dropdown-content a {
+  display: block;
+  margin-left: 35px;      /* Indent content without affecting background */
+  padding: 10px 15px;     /* Good vertical/horizontal spacing */
+  color: #444;
+  text-decoration: none;
+  font-size: 14px;
+  transition: all 0.3s ease;
+  text-align: left;
+  width: calc(100% - 40px);  /* So background doesn't overflow to right */
+}
+
+.mobile-dropdown-content a:hover {
+  color: #fff;
+  background-color: #000;  /* Background now starts from where content begins */
+}
+
+.section-label {
+  margin: 20px 0 10px 40px;
+  font-weight: 600;
+  color: #555;
+  font-size: 14px;
+  text-align: left;
+  border-bottom: 1px solid #cac9c9;
+  padding-right: 20px;
+}
+
+
+
+@keyframes fadeIn {
+  from {opacity: 0;}
+  to {opacity: 1;}
+}
+  </style>
+</head>
+<body>
+  <div class="top-header">
+      <div class="phone">
+        <i class="fa-solid fa-phone"></i> 0129–12323–123123
+      </div>
+     <img src="logo (1).png" alt="Logo" class="logo">
+      <div class="header-icons">
+        <span> <i class="fa-solid fa-cart-shopping"></i> Cart</span>
+        <span><i class="fa-solid fa-magnifying-glass"></i> Search</span>
+<div class="lang-selector">
+  
+  <select>
+    <option value="EN">EN</option>
+    <option value="DE">DE</option>
+    <option value="ES">ES</option>
+    <option value="ES">FR</option>
+  </select>
+  <i class="fa-solid fa-angle-down"></i>
+</div>
+</div>
+      </div>
+    </div>
+
+    <!-- ✅ Desktop Nav (visible on large screens) -->
+    <div class="desktop-nav">
+      <div class="container">
+        <div class="nav-items">
+          <div><a href="index.html">HOME</a></div>
+          <div class="nav-dropdown-parent">
+  <a href="shop.html">SHOP <i class="fa-solid fa-angle-down"></i></a>
+  <div class="dropdown">
+    <div class="dropdown-col">
+      <h4>Pages</h4>
+      <a href="#">Shop</a>
+      <a href="#">Checkout</a>
+      <a href="#">Cart</a>
+      <a href="#">Pricing</a>
+      <a href="#">Confirmation</a>
+    </div>
+    <div class="dropdown-col">
+      <h4>Layout</h4>
+      <a href="singleProduct.html">Product Details</a>
+      <a href="#">Shop with Sidebar</a>
+    </div>
+  </div>
+</div>
+
+  <div class="PAGES-dropdown-parent">
+  <a href="#">PAGES <i class="fa-solid fa-angle-down"></i></a>
+  <div class="dropdown-PAGES">
+    <div class="dropdown-PAGES-col">
+      <h4>Introduction</h4>
+      <a href="ContactUs.html">CONTACT US</a>
+      <a href="#">ABOUT US</a>
+      <a href="#">404 PAGE</a>
+      <a href="#">COMING SOON</a>
+      <a href="#">FAQ</a>
+    </div>
+    <div class="dropdown-PAGES-col">
+      <h4>Dashboard</h4>
+      <a href="singleProduct.html">USER INTERFACE</a>
+      <a href="#">ORDERS</a>
+      <a href="#">ADDRESS</a>
+      <a href="#">PROFILE DETAILS</a>
+    </div>
+     <div class="dropdown-PAGES-col">
+      <h4>Utility</h4>
+      <a href="login.html">Login PAGE</a>
+      <a href="signin.html">SIGNIN PAGE</a>
+      <a href="#">FORGOT PASSWORD</a>
+    </div>
+  </div>
+</div>
+
+          <div>BLOG   <i class="fa-solid fa-angle-down"></i></div>
+          <div>ELEMENTS <i class="fa-solid fa-angle-down"></i></div>
+        </div>
+      </div>
+    </div>
+
+   <!-- ✅ Mobile Nav Bar -->
+    <div class="nav-bar mobile-only">
+      <div class="nav-title">Main Menu</div>
+      <div class="hamburger" onclick="toggleMobileMenu()">
+        <span></span>
+        <span></span>
+        <span></span>
+      </div>
+    </div>
+
+    <!-- ✅ Mobile Navigation -->
+    <div class="mobile-menu" id="mobileMenu">
+      <div>HOME</div>
+     
+      <div class="mobile-dropdown">
+  <div class="mobile-dropdown-toggle" onclick="toggleDropdown(this)">
+    SHOP <i class="fa-solid fa-angle-down"></i>
+  </div>
+  <div class="mobile-dropdown-content">
+    <div class="section-label">Pages</div>
+    <a href="shop.html">SHOP</a>
+    <a href="#">CHECKOUT</a>
+    <a href="#">CART</a>
+    <a href="#">PRICING</a>
+    <a href="#">CONFIRMATION</a>
+
+    <div class="section-label">Layout</div>
+    <a href="login.html">PRODUCT DETAILS</a>
+    <a href="signin.html">SHOP WITH SIDEBAR</a>
+    
+  </div>
+</div>
+     <div class="mobile-dropdown">
+  <div class="mobile-dropdown-toggle" onclick="toggleDropdown(this)">
+    PAGES <i class="fa-solid fa-angle-down"></i>
+  </div>
+  <div class="mobile-dropdown-content">
+    <div class="section-label">Introduction</div>
+    <a href="ContactUs.html">Contact Us</a>
+    <a href="#">About Us</a>
+    <a href="#">404 Page</a>
+    <a href="#">Coming Soon</a>
+    <a href="#">FAQ</a>
+
+    <div class="section-label">Dashboard</div>
+    <a href="singleProduct.html">User Interface</a>
+    <a href="#">Orders</a>
+    <a href="#">Address</a>
+    <a href="#">Profile Details</a>
+
+    <div class="section-label">Utility</div>
+    <a href="login.html">Login Page</a>
+    <a href="signin.html">Signin Page</a>
+    <a href="#">Forgot Password</a>
+  </div>
+</div>
+
+      <div>BLOG ▾</div>
+      <div>ELEMENTS ▾</div>
+    </div>
+
+
+ <div class="shop-header">
+    <h1>Shop</h1>
+    <div class="breadcrumb">
+      <a href="index.html">Home</a> / <span>Shop</span>
+    </div>
+  </div>
+  <br>
+    <br>
+ 
+<section class="trendy-products">
+  
+  <div class="card-wrapper">
+
+    <!-- Product Card x9 -->
+    <div class="product-card">
+      <img src="product-1.jpg" alt="Product 1">
+      <h3>Product Name</h3>
+      <p>$99.99</p>
+    </div>
+
+    <div class="product-card">
+      <img src="product-2.jpg" alt="Product 2">
+      <h3>Product Name</h3>
+      <p>$89.00</p>
+    </div>
+
+    <!-- Add more cards -->
+    <div class="product-card">
+      <img src="product-3.jpg" alt="Product 3">
+      <h3>Product Name</h3>
+      <p>$49.99</p>
+    </div>
+
+    <div class="product-card">
+      <img src="product-4.jpg" alt="Product 1">
+      <h3>Product Name</h3>
+      <p>$99.99</p>
+    </div>
+
+    <div class="product-card">
+      <img src="product-5.jpg" alt="Product 2">
+      <h3>Product Name</h3>
+      <p>$89.00</p>
+    </div>
+
+    <!-- Add more cards -->
+    <div class="product-card">
+      <img src="product-6.jpg" alt="Product 3">
+      <h3>Product Name</h3>
+      <p>$49.99</p>
+    </div>
+
+    <div class="product-card">
+      <img src="product-7.jpg" alt="Product 1">
+      <h3>Product Name</h3>
+      <p>$99.99</p>
+    </div>
+
+    <div class="product-card">
+      <img src="product-8.jpg" alt="Product 2">
+      <h3>Product Name</h3>
+      <p>$89.00</p>
+    </div>
+
+    <!-- Add more cards -->
+    <div class="product-card">
+      <img src="product-9.jpg" alt="Product 3">
+      <h3>Product Name</h3>
+      <p>$49.99</p>
+    </div>
+
+    
+
+    <!-- ... total 9 cards -->
+  </div>
+</section>
+
+
+ 
+<!-- Footer -->
+  <footer class="site-footer">
+
+  <!-- 🌐 Social Icons -->
+  <div class="footer-socials">
+    <a href="https://www.facebook.com/r.php" target="_blank"><i class="fab fa-facebook-f"></i></a>
+        <a href="https://www.instagram.com/accounts/signup/" target="_blank"><i class="fab fa-instagram"></i></a>
+    <a href="https://twitter.com/i/flow/signup" target="_blank"><i class="fab fa-twitter"></i></a>
+    <a href="https://www.pinterest.com/join/" target="_blank"><i class="fab fa-pinterest-p"></i></a>
+  </div>
+
+  <!-- 📎 Footer Links -->
+  <div class="footer-links">
+    <a href="ContactUs.html">Contact</a>
+    <a href="#">Shop</a>
+    <a href="#">Pricing</a>
+    <a href="#">Privacy Policy</a>
+  </div>
+
+  <!-- ©️ Copyright -->
+  <div class="footer-copy">
+   Copyright &copy; 2025, Designed and Developed by Aptech. All rights reserved.
+  </div>
+
+</footer>
+
+<script>
+   function toggleMobileMenu() {
+        document.getElementById("mobileMenu").classList.toggle("active");
+      }
+
+      let index = 0;
+      const slides = document.getElementById("slides");
+      const totalSlides = slides.children.length;
+
+      function showSlide(i) {
+        index = (i + totalSlides) % totalSlides;
+        slides.style.transform = `translateX(-${index * 100}%)`;
+      }
+
+      function nextSlide() {
+        showSlide(index + 1);
+      }
+
+      function prevSlide() {
+        showSlide(index - 1);
+      }
+
+      function toggleDropdown(element) {
+    const content = element.nextElementSibling;
+    content.style.display = content.style.display === 'block' ? 'none' : 'block';
+  }
+
+  function toggleMobileMenu() {
+    const menu = document.getElementById("mobileMenu");
+    menu.style.display = menu.style.display === "block" ? "none" : "block";
+  }
+</script>
+</body>
+</html>
